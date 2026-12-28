@@ -7,14 +7,14 @@ function getWeatherData(city) {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    const searchButton = document.getElementById('search-button');
+    const searchForm = document.getElementById('search-container');
     const cityInput = document.getElementById('city-input');
     const cityElement = document.getElementById('city');
     const temperatureElement = document.getElementById('temperature');
     const weatherInfoDiv = document.getElementById('weather-info');
     const weatherConditionElement = document.getElementById('weather-condition');
 
-    searchButton.addEventListener('click', function(event) {
+    searchForm.addEventListener('submit', function(event) {
         event.preventDefault();
 
         const city = cityInput.value;

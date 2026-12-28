@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Weather API</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,10 +15,10 @@
         <h1>Weather APP</h1>
       </div>
       <div class="container">
-        <div id="search-container">
-          <input id="city-input" placeholder="Enter City" />
-          <input id="search-button" type="submit" />
-        </div>
+        <form id="search-container" role="search">
+          <input id="city-input" type="search" aria-label="City" placeholder="Enter City" enterkeyhint="search" />
+          <button id="search-button" type="submit">Search</button>
+        </form>
 
         <div id="weather-card">
           <div id="weather-info">
