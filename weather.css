@@ -20,28 +20,42 @@ body {
 
 #search-container {
 	display: flex;
-	align-items: center;
-	/* Vertically center items within the container */
-	justify-content: center;
-	/* Horizontally center items within the container */
+	gap: 0.5rem;
 	background-color: #f1f1f1;
 	padding: 20px;
 }
 
+#city-input,
+#search-button {
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 0.625rem 1rem;
+	border-radius: 6px;
+	font: inherit;
+}
+
 #city-input {
-	/* Your input styles */
 	flex: 1;
-	/* Makes the input take up available space */
-	/* ... (other input styles) ... */
+	min-width: 0;
+	border: 1px solid #64748B;
 }
 
 #search-button {
-	/* Your button styles */
-	
-	/* ... (button styles) ... */
+	border: 0;
+	background-color: #0E7490;
+	color: white;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+@media (max-width: 22rem) {
+	#search-container {
+		flex-direction: column;
+	}
 }
 
 #weather-card {
+	overflow-wrap: anywhere;
 	background-color: #f1f1f1;
 	padding: 20px;
 	border-radius: 10px;
