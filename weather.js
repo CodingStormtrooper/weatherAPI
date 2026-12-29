@@ -32,12 +32,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 cityElement.textContent = `City: ${data.name}`;
                 temperatureElement.textContent = `Temperature: ${temperatureInFahrenheit.toFixed(2)}°F`;
 
-                const weatherIcon = data.weather[0].icon;
-                const weatherIconUrl = `http://openweathermap.org/img/wn/${weatherIcon}.png`;
+                const { icon, description, main } = data.weather[0];
                 const weatherImg = document.createElement('img');
-                weatherImg.src = weatherIconUrl;
-                weatherConditionElement.innerHTML = '';
-                weatherConditionElement.appendChild(weatherImg);
+                weatherImg.src = `https://openweathermap.org/img/wn/${icon}.png`;
+                weatherImg.alt = '';
+                weatherConditionElement.replaceChildren(weatherImg, description || main);
 
                 weatherInfoDiv.style.display = 'block';
             })
