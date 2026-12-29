@@ -6,10 +6,21 @@ function getWeatherData(city) {
         });
 }
 
+function getWeekday({ dt, timezone }) {
+    if (!Number.isFinite(dt) || !Number.isFinite(timezone)) {
+        return '';
+    }
+
+    // OpenWeatherMap supplies both the observation time and the city offset in seconds.
+    const localTime = new Date((dt + timezone) * 1000);
+    return localTime.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const searchButton = document.getElementById('search-button');
     const cityInput = document.getElementById('city-input');
     const cityElement = document.getElementById('city');
+    const weekdayElement = document.getElementById('weekday');
     const temperatureElement = document.getElementById('temperature');
     const weatherInfoDiv = document.getElementById('weather-info');
     const weatherConditionElement = document.getElementById('weather-condition');
@@ -30,6 +41,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const temperatureInFahrenheit = (temperatureInCelsius * 9/5) + 32;
 
                 cityElement.textContent = `City: ${data.name}`;
+                weekdayElement.textContent = getWeekday(data);
                 temperatureElement.textContent = `Temperature: ${temperatureInFahrenheit.toFixed(2)}°F`;
 
                 const weatherIcon = data.weather[0].icon;
